@@ -2,6 +2,10 @@
 int main(int argc, char **argv)
 
 {
+ /////////
+///LOOP//
+////////
+
 // the main loop of the Uzh shell.
 
 void Uzh_loop(void)
@@ -21,7 +25,12 @@ void Uzh_loop(void)
   } while (status);
 } 
 
-// the Uzh_read_line for reading the input in the shell which will be dynamic in nature
+ ///////////////
+// INPUT //////
+/////////////
+
+// the Uzh_read_line for reading the input in the shell which will be dynamic in nature.
+
 
 char *Uzh_read_line(void)
 {
@@ -68,8 +77,48 @@ char *Uzh_read_line(void)
     }
   }
 }
-  
-  
+  ///////////
+  //PARSING//
+  ///////////
+
+// parsing the stdin(input) in the shell.
+  #define UZH_TOK_BUFSIZE 64
+#define UZH_TOK_DELIM " \t\r\n\a"
+char **Uzh_split_line(char *line)
+{
+  int bufsize = UZH_TOK_BUFSIZE, position = 0;
+  char **tokens = malloc(bufsize * sizeof(char*));
+  char *token;
+
+    // checks for the memory allocation for tokens generated from the stdin str.
+    if (!tokens) {
+    fprintf(stderr, "lsh: allocation error\n");
+    exit(EXIT_FAILURE);
+  }
+
+  // breaking the str to tokens using the strtok.
+    token = strtok(line, LSH_TOK_DELIM);
+
+    while (token != NULL) {
+    tokens[position] = token;
+    position++;
+   
+  // increasing the memory quota for the bufsize & tokens. 
+      if (position >= bufsize) {
+      bufsize += LSH_TOK_BUFSIZE;
+      tokens = realloc(tokens, bufsize * sizeof(char*));
+
+      if (!tokens) {
+        fprintf(stderr, "lsh: allocation error\n");
+        exit(EXIT_FAILURE);
+      }
+    }
+  // this part is the delimiter part.
+      token = strtok(NULL, UZH_TOK_DELIM);
+  }
+  tokens[position] = NULL;
+  return tokens;
+}
 
 
 
