@@ -31,6 +31,10 @@ void uzh_loop(void)
   do {
     printf("> ");
     line = uzh_read_line();
+    if (line ==NULL){
+      printf("\n");
+      break;
+    }
     args = uzh_split_line(line);
     status = uzh_execute(args);
 
@@ -64,9 +68,13 @@ char *uzh_read_line(void)
     // Reads a character using getchar stdin
 
     c = getchar();
-
+    
+    // here ctrl+D will not run a ">" loop on a empty line gobbling CPU but exits the shell.
+    if (c == EOF && position == 0) {   
+     free(buffer);
+     return NULL;
+    }
     // If we hit EOF, replace it with a null character and return.
-
     if (c == EOF || c == '\n') {
       buffer[position] = '\0';
       return buffer;
