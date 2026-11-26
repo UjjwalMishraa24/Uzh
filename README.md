@@ -1,4 +1,4 @@
-# uzh 🐚
+# uzh 
 
 **A minimal Unix shell written in C, built from scratch to understand what happens between pressing Enter and seeing output.**
 
@@ -7,8 +7,8 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Status](https://img.shields.io/badge/status-in%20development-orange)
 
-<!-- Add a demo GIF here (asciinema / vhs / peek): -->
-<!-- ![uzh demo](assets/demo.gif) -->
+
+<!-- ![uzh demo](assets/shell.jpeg) -->
 
 ---
 
@@ -58,7 +58,7 @@ The source is heavily commented so it can double as a learning resource for anyo
 ```bash
 git clone https://github.com/UjjwalMishraa24/Uzh.git
 cd Uzh
-gcc -Wall -Wextra -o uzh uzh.c
+gcc -Wall -Wextra -o main main.c
 ```
 
 ### Run
